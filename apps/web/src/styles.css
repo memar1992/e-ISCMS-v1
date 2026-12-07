@@ -1,0 +1,350 @@
+@import 'tailwindcss';
+
+@theme static {
+  --color-background: #fffefb;
+  --color-surface: #fffefb;
+  --color-ink: #201515;
+  --color-strong: #000000;
+  --color-text-secondary: #36342e;
+  --color-muted: #605d52;
+  --color-paper: #f8f4f0;
+  --color-surface-container: #eceae3;
+  --color-overlay: #605d52bf;
+  --color-line: #dfdcd2;
+  --color-primary: #ff4f00;
+  --color-primary-action: #d24304;
+  --color-on-primary: #fffefb;
+  --color-secondary: #4285f4;
+  --color-danger: #9c362b;
+  --font-sans: 'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-editorial: Serrif, Georgia, serif;
+}
+
+@theme inline {
+  --font-display: 'Degular Display', DegularDisplay, var(--font-sans);
+}
+
+:root {
+  color-scheme: light;
+  color: var(--color-ink);
+  background: var(--color-background);
+  font-optical-sizing: auto;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  --ease-press: cubic-bezier(0.23, 1, 0.32, 1);
+}
+body {
+  min-width: 320px;
+  min-height: 100dvh;
+  margin: 0;
+}
+button,
+a,
+summary {
+  touch-action: manipulation;
+}
+button:enabled,
+select,
+summary {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+input,
+select,
+textarea {
+  min-width: 0;
+}
+@media (pointer: coarse) {
+  input,
+  select,
+  textarea {
+    font-size: 1rem !important;
+  }
+}
+
+@layer components {
+  .button {
+    @apply inline-flex min-h-10 shrink-0 select-none items-center justify-center gap-2 rounded-full border border-transparent px-3 py-1.5 text-sm font-semibold whitespace-nowrap sm:min-h-9;
+    transition:
+      transform 120ms var(--ease-press),
+      background-color 120ms ease;
+  }
+  .button:enabled:active,
+  a.button:active {
+    transform: scale(0.97);
+  }
+  .button:disabled {
+    @apply cursor-not-allowed opacity-55;
+  }
+  .button-primary {
+    @apply border-primary-action bg-primary-action text-on-primary;
+  }
+  .button-outline {
+    @apply border-line bg-surface text-ink;
+  }
+  .button-ghost {
+    @apply text-ink;
+  }
+  .button-danger {
+    @apply bg-danger text-on-primary;
+  }
+  .button-small {
+    @apply min-h-8 px-2.5 py-1 text-xs;
+  }
+  .button-icon {
+    @apply h-10 w-10 px-0;
+  }
+  .panel {
+    @apply min-w-0 rounded-xl border border-line bg-surface;
+  }
+  .panel-title {
+    @apply flex min-h-16 flex-wrap items-center justify-between gap-3 px-5 py-4;
+  }
+  .panel-title h2 {
+    @apply text-lg font-medium tracking-[-.01em] text-strong;
+  }
+  .panel-title p {
+    @apply mt-1 text-sm leading-6 text-muted;
+  }
+  .page-heading {
+    @apply mb-7 flex flex-wrap items-end justify-between gap-4;
+  }
+  .page-heading h1,
+  .display-heading {
+    @apply font-display text-[2.5rem] leading-none font-medium tracking-[-.045em] text-strong md:text-[3.5rem];
+    overflow-wrap: anywhere;
+  }
+  .page-heading p {
+    @apply mt-1.5 max-w-2xl text-sm leading-6 text-muted;
+  }
+  .heading-actions {
+    @apply flex flex-wrap gap-2;
+  }
+  .back-link {
+    @apply mb-3 inline-flex items-center gap-1.5 text-sm font-medium text-text-secondary;
+  }
+  .badge {
+    @apply inline-flex max-w-full items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold leading-5;
+  }
+  .badge-muted {
+    @apply bg-surface-container text-text-secondary;
+  }
+  .badge-green {
+    @apply bg-green-50 text-green-900;
+  }
+  .badge-amber {
+    @apply bg-amber-50 text-amber-900;
+  }
+  .badge-blue {
+    @apply bg-blue-50 text-blue-900;
+  }
+  .badge-red {
+    @apply bg-red-50 text-danger;
+  }
+  .field {
+    @apply grid content-start gap-1.5 text-sm font-semibold;
+  }
+  .field small {
+    @apply text-xs font-normal text-muted;
+  }
+  .field small.text-danger {
+    color: var(--color-danger);
+  }
+  .control {
+    @apply min-h-10 w-full rounded-full border border-line bg-surface px-3.5 py-2 text-sm font-normal text-ink placeholder:text-muted;
+  }
+  .control:disabled {
+    @apply bg-paper;
+  }
+  .control[aria-invalid='true'] {
+    @apply border-danger;
+  }
+  textarea.control {
+    @apply min-h-24 resize-y rounded-sm;
+  }
+  .form-grid {
+    @apply grid gap-4 sm:grid-cols-2;
+  }
+  .form-actions {
+    @apply mt-2 flex flex-wrap justify-end gap-2 border-t border-line pt-4;
+  }
+  .empty {
+    @apply grid min-h-36 place-content-center justify-items-center gap-1.5 px-5 py-7 text-center;
+  }
+  .empty h3 {
+    @apply text-sm font-semibold;
+  }
+  .empty p {
+    @apply max-w-sm text-sm text-muted;
+  }
+  .empty-icon {
+    @apply mb-1 grid h-10 w-10 place-items-center rounded-lg bg-paper text-muted;
+  }
+  .problem {
+    @apply flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-danger;
+  }
+  .problem svg {
+    @apply mt-0.5 shrink-0;
+  }
+  .problem p {
+    @apply flex-1;
+  }
+  .loading {
+    @apply grid gap-4 p-5;
+  }
+  .loading span {
+    @apply h-8 rounded-md bg-paper;
+  }
+  .loading span:nth-child(2) {
+    @apply w-4/5;
+  }
+  .loading span:nth-child(3) {
+    @apply w-3/5;
+  }
+  .modal-overlay {
+    @apply fixed inset-0 z-40 bg-overlay;
+  }
+  .modal-content {
+    @apply fixed top-1/2 left-1/2 z-50 grid w-[calc(100%-1.5rem)] max-w-xl -translate-x-1/2 -translate-y-1/2 gap-5 overflow-y-auto rounded-xl border border-line bg-surface p-5 sm:p-6;
+    max-height: calc(100dvh - 2rem);
+  }
+  .modal-heading {
+    @apply flex items-start justify-between gap-3;
+  }
+  .modal-heading h2 {
+    @apply text-xl font-semibold tracking-tight;
+  }
+  .modal-heading p {
+    @apply mt-1 text-sm leading-relaxed text-muted;
+  }
+  .table-scroll {
+    @apply overflow-x-auto;
+  }
+  .data-table {
+    @apply w-full border-collapse text-left text-sm;
+  }
+  .data-table th {
+    @apply border-y border-line bg-paper px-4 py-2.5 text-xs font-semibold whitespace-nowrap text-muted first:pl-5 last:pr-5;
+  }
+  .data-table td {
+    @apply border-b border-line px-4 py-3 align-middle first:pl-5 last:pr-5;
+  }
+  .data-table tbody tr:last-child td {
+    @apply border-b-0;
+  }
+  .pagination {
+    @apply flex items-center justify-between gap-3 border-t border-line px-5 py-3 text-sm text-muted;
+  }
+  .pagination > div {
+    @apply flex gap-2;
+  }
+  .pagination .button {
+    @apply size-8;
+  }
+  .text-link {
+    @apply font-semibold text-text-secondary underline-offset-4;
+  }
+  .caption {
+    @apply block text-xs leading-5 text-muted;
+  }
+  .filters {
+    @apply flex flex-wrap items-end gap-2 px-5 py-4;
+  }
+  .filters > .field {
+    @apply min-w-28 flex-1;
+  }
+  .filters > div.field {
+    @apply min-w-44;
+  }
+  .indicator {
+    @apply grid h-9 w-9 shrink-0 place-items-center rounded-md bg-surface-container text-ink;
+  }
+  .divider-list {
+    @apply divide-y divide-line;
+  }
+  .stat-value {
+    @apply mt-3 text-[1.8rem] leading-none font-semibold tracking-[-.055em] tabular-nums;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button-primary:hover:enabled,
+  a.button-primary:hover {
+    background: color-mix(in srgb, var(--color-primary-action) 90%, var(--color-ink));
+  }
+  .button-outline:hover:enabled,
+  .button-ghost:hover:enabled,
+  a.button-outline:hover,
+  a.button-ghost:hover {
+    background: var(--color-paper);
+  }
+  .text-link:hover,
+  .back-link:hover {
+    text-decoration: underline;
+  }
+  .nav-link:not([aria-current='page']):hover {
+    background: var(--color-surface-container);
+    color: var(--color-ink);
+  }
+  .action-row:hover {
+    background: var(--color-paper);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: background-color 100ms ease;
+  }
+  .button:enabled:active,
+  a.button:active {
+    transform: none;
+  }
+}
+
+[data-sonner-toast].toast {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border-color: var(--color-line);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+@media print {
+  :root {
+    background: white;
+  }
+  .no-print,
+  .sidebar,
+  .topbar,
+  .toast {
+    display: none !important;
+  }
+  .workspace {
+    display: block !important;
+  }
+  .main-content {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  .table-scroll {
+    overflow: visible;
+  }
+  .data-table th,
+  .data-table td {
+    white-space: normal;
+    padding: 0.35rem;
+  }
+  .data-table tr {
+    break-inside: avoid;
+  }
+  .panel {
+    border-color: transparent;
+  }
+}

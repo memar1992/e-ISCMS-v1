@@ -1,0 +1,1 @@
+-- Official local resets start with an empty roster. Run pnpm demo explicitly for fictional data.

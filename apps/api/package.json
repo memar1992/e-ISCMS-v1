@@ -1,0 +1,15 @@
+{
+  "name": "@eiscms/api",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./app": "./src/app.ts"
+  },
+  "dependencies": {
+    "@eiscms/shared": "workspace:*",
+    "@hono/node-server": "^2.1.3",
+    "@supabase/supabase-js": "^2.86.0",
+    "hono": "^4.12.0",
+    "zod": "^4.1.0"
+  }
+}
