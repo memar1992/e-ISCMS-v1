@@ -18,7 +18,7 @@ Take a database backup before production migrations. Use Supabase scheduled back
    from auth.users where email = 'admin@example.edu' and email_confirmed_at is not null;
    ```
 
-4. Import the workspace root as a Vercel project. Use the Vite framework and the repository's `vercel.json`. The Vite output is `apps/web/dist`. The Web Standard handler in `api/[...route].ts` handles API routes before the SPA fallback.
+4. Import the workspace root as a Vercel project. Use the Vite framework and the repository's `vercel.json`. The Vite output is `apps/web/dist`. Vercel rewrites `/api/v1/*` to the Web Standard handler in `api/index.ts` before the SPA fallback. After deploying, check that `/api/v1/health` returns `{"data":{"status":"ok"}}`.
 5. Set `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` and `VITE_API_BASE_URL=/api/v1` for the frontend. Set `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `APP_ENV` and, if needed, comma-separated `ALLOWED_ORIGINS` for the API. Use separate credentials and databases for preview and production. Never prefix a server secret with `VITE_`.
 6. Sign in and configure the school, roster, teachers and expert-reviewed educational records. Verify a fictional smoke-test classroom in preview before collecting real records.
 

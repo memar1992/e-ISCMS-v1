@@ -22,7 +22,7 @@ import {
   selectActivity,
   type Catalog,
   type Report,
-} from '@eiscms/shared';
+} from '../../../packages/shared/src/index.js';
 import type { Database, Json, Tables } from '@eiscms/shared/database';
 
 type Client = SupabaseClient<Database>;
